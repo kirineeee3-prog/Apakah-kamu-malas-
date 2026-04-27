@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Apakah kamu malas?</title>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin-top: 100px;
+    }
+
+    h1 {
+        color: black;
+    }
+
+    .question-red {
+        color: red;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+    }
+
+    #yesBtn {
+        background-color: green;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: red;
+        color: white;
+    }
+
+    #yesBtn2 {
+        background-color: red;
+        color: white;
+    }
+
+    #emoji {
+        font-size: 50px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1 id="question">Apakah kamu malas?</h1>
+
+<button id="yesBtn">Iya</button>
+<button id="noBtn">Tidak</button>
+
+<div id="emoji"></div>
+
+<script>
+    let noClickCount = 0;
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let question = document.getElementById("question");
+    let emoji = document.getElementById("emoji");
+
+    // Klik "Iya" pertama
+    yesBtn.onclick = function() {
+        emoji.innerHTML = "🙂‍↔️";
+    };
+
+    // Klik "Tidak"
+    noBtn.onclick = function() {
+        noClickCount++;
+
+        // Perbesar tombol "Iya"
+        let newSize = 16 + (noClickCount * 10);
+        yesBtn.style.fontSize = newSize + "px";
+        yesBtn.style.padding = (10 + noClickCount * 5) + "px";
+
+        // Ubah ke pertanyaan kedua
+        question.innerHTML = "Apakah kamu yakin?";
+        question.classList.add("question-red");
+
+        // Ubah tombol jadi hanya "Iya"
+        noBtn.style.display = "none";
+
+        yesBtn.innerText = "Iya";
+        yesBtn.id = "yesBtn2";
+        yesBtn.style.backgroundColor = "red";
+
+        // Event klik baru
+        yesBtn.onclick = function() {
+            emoji.innerHTML = "😂";
+        };
+    };
+</script>
+
+</body>
+</html>
